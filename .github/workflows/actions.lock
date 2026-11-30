@@ -8,7 +8,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'astral-sh/setup-uv@v10.4.0'
         - 'extractions/setup-just@v4.0.0'
-        - 'j178/prek-action@v3.1.1'
+        - 'j178/prek-action@v3.1.2'
         - 'wntrblm/nox@2026.10.20'
     '.github/workflows/ci.yaml':
         - 'actions/cache@v6.1.0'
@@ -72,9 +72,9 @@ dependencies:
         commit: 'sha1-45996ed1f6d02564a971a2fa1b5860e934307cf7'
         owner_id: 16785467
         repo_id: 262236530
-    'j178/prek-action@v3.1.1':
-        ref: 'v3.1.1'
-        commit: 'sha1-7b101f8338a08d2bd6fdb3625e4e7692428763a3'
+    'j178/prek-action@v3.1.2':
+        ref: 'v3.1.2'
+        commit: 'sha1-ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2'
         owner_id: 10510431
         repo_id: 1052387486
     'peaceiris/actions-gh-pages@v4.1.0':
