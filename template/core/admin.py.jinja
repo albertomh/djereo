@@ -11,14 +11,16 @@ class CustomAdminAuthenticationForm(AuthenticationForm):
 
 
 class CustomAdminSite(AdminSite):
-    login_form = CustomAdminAuthenticationForm  # type: ignore
+    login_form = CustomAdminAuthenticationForm
 
     APP_ORDER: ClassVar[list[str]] = [
         "auth",
         "users",
         "account",
         "socialaccount",
-{% if use_django_waffle %}        "waffle",{% endif +%}
+{% if use_django_waffle %}
+        "waffle",
+{% endif %}
     ]
 
     MODEL_ORDER: ClassVar[dict[str, list[str]]] = {

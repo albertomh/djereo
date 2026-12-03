@@ -75,7 +75,8 @@ class DeletedAtModel(models.Model):
         self.save(update_fields=["deleted_at"])
 
     def restore(self):
-        self.deleted_at = None
+        # Django's nullable field descriptor accepts None at runtime.
+        self.deleted_at = None  # ty: ignore[invalid-assignment]
         self.save(update_fields=["deleted_at"])
 
     class Meta:

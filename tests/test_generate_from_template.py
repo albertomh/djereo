@@ -194,12 +194,31 @@ def test_generated_e2e_uses_configurable_port_and_nested_axe_targets(
 
 @pytest.mark.integration
 @pytest.mark.smoke
+@pytest.mark.parametrize("frontend_features", [True, False])
 def test_generated_project_pre_commit_hooks_run_successfully(
     copier_copy: Callable[[dict], None],
     copier_input_data: dict,
     test_project_dir: Path,
+    frontend_features: bool,
 ):
-    copier_copy(copier_input_data)
+    copier_copy(
+        {
+            **copier_input_data,
+            "use_htmx": frontend_features,
+            "use_django_waffle": frontend_features,
+        }
+    )
+
+    config = tomllib.loads((test_project_dir / "pyproject.toml").read_text())
+    hooks = tomllib.loads((test_project_dir / "prek.toml").read_text())
+    hook_ids = {hook["id"] for repo in hooks["repos"] for hook in repo["hooks"]}
+    assert "ty" in hook_ids
+    assert "mypy" not in hook_ids
+    assert "mypy" not in config["tool"]
+
+    lock = tomllib.loads((test_project_dir / "uv.lock").read_text())
+    packages = {package["name"] for package in lock["package"]}
+    assert not packages & {"mypy", "django-stubs", "django-types"}
 
     env = _clean_env()
     uv("sync", "--frozen", "--quiet", _cwd=test_project_dir, _env=env)
@@ -222,3 +241,28 @@ def test_generated_project_pre_commit_hooks_run_successfully(
     assert prek_res.exit_code == 0, (
         f"Pre-commit hooks failed:\n{prek_res.stdout}\n{prek_res.stderr}"
     )
+
+    # Tests are executed, but ty should only report errors in application code.
+    for directory in ("core/tests", "tests_e2e"):
+        probe = test_project_dir / directory / "typing_probe.py"
+        probe.write_text('quantity: int = "wrong"\n')
+        git("add", str(probe), _cwd=test_project_dir)
+
+    # Dynamic Django exceptions must not silence mistakes in ordinary Python.
+    (test_project_dir / "typing_probe.py").write_text('quantity: int = "wrong"\n')
+    git("add", "typing_probe.py", _cwd=test_project_dir)
+    result = uv(
+        "run",
+        "prek",
+        "run",
+        "ty",
+        "--all-files",
+        _cwd=test_project_dir,
+        _env=env,
+        _ok_code=1,
+        _return_cmd=True,
+    )
+    assert "invalid-assignment" in result.stdout.decode()
+    assert "typing_probe.py" in result.stdout.decode()
+    assert "core/tests/typing_probe.py" not in result.stdout.decode()
+    assert "tests_e2e/typing_probe.py" not in result.stdout.decode()

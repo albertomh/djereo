@@ -53,6 +53,22 @@ mode).
 - `profile_tests`: uses py-spy to profile a test run and outputs results in speedscope format.
   N.B. this requires `py-spy` to be available globally on your system.
 
+## Type checking
+
+Run `prek run ty --all-files` to check application code. Unit tests, browser
+tests, test factories, the custom test runner, and nox configuration are excluded. The hook uses
+the project's regular and development dependencies. It does not install test
+packages, requests stubs, or Django stubs. We do not maintain duplicate model
+interfaces for the checker.
+
+Django creates model managers, relations, and form fields dynamically. The
+`tool.ty.overrides` configuration disables missing-attribute checks in `core`,
+`users`. This also means ty will not catch attribute typos in
+those paths. Other checks remain enabled, with local exceptions for intentional
+Django overrides and nullable field assignment. Django tests verify the dynamic
+behavior. Avoid casts or duplicate declarations solely to satisfy the checker;
+keep annotations where they describe useful contracts in ordinary Python code.
+
 ## Running tests with Nox
 
 Nox is used to automate testing across different Python versions. Test sessions are
