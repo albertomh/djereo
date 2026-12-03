@@ -1,5 +1,3 @@
-from typing import ClassVar
-
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 
@@ -48,7 +46,7 @@ class AuthUserAdmin(UserAdmin):
         ("Important dates", {"fields": ("last_login", "date_joined")}),
     )
 
-    inlines: ClassVar[list] = [UserProfileInline]
+    inlines = (UserProfileInline,)
 
     def get_inline_instances(self, request, obj=None):
         """Avoid a blank UserProfileInline in the Django admin AuthUser creation form."""

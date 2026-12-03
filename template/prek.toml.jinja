@@ -80,15 +80,9 @@ hooks = [
 ]
 
 [[repos]]
-repo = "https://github.com/pre-commit/mirrors-mypy"
-rev = "v2.4.1"
-hooks = [
-    { id = "mypy", additional_dependencies = [
-        "django-stubs[compatible-mypy]",
-    ], exclude = { glob = [
-        ".pdbrc",
-    ] } },
-]
+repo = "https://github.com/astral-sh/ty-pre-commit"
+rev = "v1.0.0"
+hooks = [{ id = "ty" }]
 
 [[repos]]
 repo = "https://github.com/kjanat/actionlint"

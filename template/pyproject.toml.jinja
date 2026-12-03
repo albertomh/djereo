@@ -79,12 +79,24 @@ exclude-newer = "7 days"
 [tool.uv.exclude-newer-package]
 django = false
 
-[tool.mypy]
-python_version = {{min_python_version}}
+# Check application code; execute test suites rather than type-checking them.
+[tool.ty.src]
+exclude = [
+    "**/tests/**",
+    "tests_e2e/**",
+    "**/factories.py",
+    "noxfile.py",
+    "{{project_name}}/test.py",
+]
 
-[[tool.mypy.overrides]]
-module = "requests.*"
-ignore_missing_imports = true
+# Django creates model managers, metadata, and relations dynamically. Avoid
+# duplicating those APIs solely for the checker. Attribute typos in these paths
+# are covered by Django tests rather than static checks.
+[[tool.ty.overrides]]
+include = ["core/**", "users/**"]
+
+[tool.ty.overrides.rules]
+missing-attribute = "ignore"
 
 [tool.ruff]
 exclude = [".pdbrc"]

@@ -3,9 +3,10 @@
 # >>> HEADED=true uv run pytest tests_e2e/
 
 import time
+from collections.abc import Iterator
 
 import pytest
-import requests  # type: ignore
+import requests
 from axe_playwright_python.sync_playwright import Axe
 from environs import Env
 from playwright.sync_api import Browser, Page, expect, sync_playwright
@@ -40,7 +41,7 @@ def pytest_sessionstart(session):
 
 
 @pytest.fixture(scope="session")
-def browser() -> Browser:
+def browser() -> Iterator[Browser]:
     """Start Playwright Chromium once per test session."""
     headless = not env.bool("HEADED", False)
     playwright = sync_playwright().start()
@@ -51,7 +52,7 @@ def browser() -> Browser:
 
 
 @pytest.fixture
-def page(browser: Browser) -> Page:
+def page(browser: Browser) -> Iterator[Page]:
     """Provide a fresh page for each test."""
     context = browser.new_context()
     page = context.new_page()

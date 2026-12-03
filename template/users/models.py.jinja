@@ -13,8 +13,9 @@ from django.db import models, transaction
 from core.models import UpdatedAtModel, UuidModel
 
 
-class AuthUserManager(UserManager["AuthUser"]):
-    def create_user(self, email, password=None, **extra_fields):
+class AuthUserManager(UserManager):
+    # This project authenticates by email instead of Django's username argument.
+    def create_user(self, email, password=None, **extra_fields):  # ty: ignore[incompatible-method-override]
         if not email:
             raise ValueError("The 'email' field must be set")  # noqa: TRY003
         email = self.normalize_email(email)
@@ -27,7 +28,7 @@ class AuthUserManager(UserManager["AuthUser"]):
 
         return user
 
-    def create_superuser(self, email, password=None, **extra_fields):
+    def create_superuser(self, email, password=None, **extra_fields):  # ty: ignore[incompatible-method-override]
         extra_fields.setdefault("is_staff", True)
         extra_fields.setdefault("is_superuser", True)
 
@@ -35,12 +36,12 @@ class AuthUserManager(UserManager["AuthUser"]):
 
 
 class AuthUser(UpdatedAtModel, UuidModel, AbstractUser):
-    username: models.CharField[str, str] = models.CharField(max_length=150, blank=True)
-    email: models.EmailField[str, str] = models.EmailField(unique=True)
+    username = models.CharField(max_length=150, blank=True)
+    email = models.EmailField(unique=True)
 
     USERNAME_FIELD = "email"
     # field names that will be prompted for when `createsuperuser` mgmt. command is called
-    REQUIRED_FIELDS: ClassVar[list] = []
+    REQUIRED_FIELDS: ClassVar[list] = []  # ty: ignore[incompatible-attribute-override]
 
     objects = AuthUserManager()
 
@@ -73,7 +74,7 @@ class AuthUser(UpdatedAtModel, UuidModel, AbstractUser):
 
 
 class UserProfile(UuidModel):
-    user: models.OneToOneField[UserProfile, AuthUser] = models.OneToOneField(
+    user = models.OneToOneField(
         "users.AuthUser",
         on_delete=models.CASCADE,
     )

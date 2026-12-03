@@ -86,7 +86,7 @@ git hooks. These are defined in [prek.toml.jinja](https://github.com/albertomh/d
 and include:
 
 - Common core hooks such as `check-merge-conflict` or `end-of-file-fixer`.
-- `mypy` to perform static type checks on Python code.
+- `ty` to perform static type checks on Python code.
 - `asottile/pyupgrade` to convert syntax when the version of Python is upgraded.
 - `astral-sh/ruff-pre-commit` to lint & format Python code at lightspeed with Ruff. Check
   the `tool.ruff.lint` table in `pyproject.toml` for a full list of rules and options.
