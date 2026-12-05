@@ -18,10 +18,7 @@ workflows:
         - 'peaceiris/actions-gh-pages@v4.1.0'
     '.github/workflows/pr.yaml': []
     '.github/workflows/release-please.yaml':
-        - 'actions/checkout@v7.0.1'
-        - 'astral-sh/setup-uv@v10.4.0'
         - 'googleapis/release-please-action@v5.0.0'
-        - 'stefanzweifel/git-auto-commit-action@v7.2.1'
     '.github/workflows/update-github-action-pins.yaml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/update-pre-commit-hooks.yaml':
@@ -82,11 +79,6 @@ dependencies:
         commit: 'sha1-84c30a85c19949d7eee79c4ff27748b70285e453'
         owner_id: 30958501
         repo_id: 187915200
-    'stefanzweifel/git-auto-commit-action@v7.2.1':
-        ref: 'v7.2.1'
-        commit: 'sha1-d0b01107b5db882071f96de5dd4b54961ea93f4c'
-        owner_id: 1080923
-        repo_id: 191163758
     'wntrblm/nox@2026.10.20':
         ref: '2026.10.20'
         commit: 'sha1-afa3983bbac3143bab5c8406244327581f76a3d7'
