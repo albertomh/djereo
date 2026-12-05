@@ -6,6 +6,16 @@
             "type": "toml",
             "path": "docs/pyproject.toml",
             "jsonpath": "$.project.version"
+        },
+        {
+            "type": "toml",
+            "path": "uv.lock",
+            "jsonpath": "$.package[?(@.name.value=='djereo')].version"
+        },
+        {
+            "type": "toml",
+            "path": "docs/uv.lock",
+            "jsonpath": "$.package[?(@.name.value=='djereo-docs')].version"
         }
     ],
     "packages": {
