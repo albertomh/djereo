@@ -3,7 +3,7 @@
 # Usage:
 #   ```
 #   steps:
-#     - uses: ./.github/actions/service-health
+#     - uses: $/.github/actions/service-health
 #       with:
 #         service_url: ${{ secrets.SERVICE_URL }}
 #   ```

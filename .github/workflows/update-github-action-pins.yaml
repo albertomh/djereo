@@ -56,7 +56,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.DJEREO_GITHUB_ACTION_PINS_TOKEN }}
         run: |
-          gh extension install github/gh-actions-lock --pin v0.4.1
+          gh extension install github/gh-actions-lock --pin v0.5.1
           gh actions-lock
 
       - name: Open pull request

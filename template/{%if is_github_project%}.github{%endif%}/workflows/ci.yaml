@@ -17,7 +17,7 @@ jobs:
     # Guard against running this job if the Pull Request was closed without merging.
     # Also, this job is redundant if pipeline was triggered by merge of a 'Release Please' PR.
     if: ${{ github.event.pull_request.merged && github.head_ref != 'release-please--branches--main' }}
-    uses: ./.github/workflows/_checks.yaml
+    uses: $/.github/workflows/_checks.yaml
 
   containerise:
     # containerisation of tagged releases is handled separately by the `on-tag` workflow
@@ -32,7 +32,7 @@ jobs:
           echo "REPO_NAME=${GITHUB_REPOSITORY@L}" >> "$GITHUB_ENV"
           echo "SHA_SHORT=$(git rev-parse --short HEAD)" >> "$GITHUB_ENV"
       - id: containerise
-        uses: ./.github/actions/containerise
+        uses: $/.github/actions/containerise
         with:
           dockerfile: _deploy/deploy.Dockerfile
           commit_sha: ${{ github.sha }}
@@ -44,12 +44,12 @@ jobs:
 
   e2e:
     needs: containerise
-    uses: ./.github/workflows/_playwright_e2e.yaml
+    uses: $/.github/workflows/_playwright_e2e.yaml
     with:
       image_address: ${{ needs.containerise.outputs.image_address }}
 
   accessibility:
     needs: containerise
-    uses: ./.github/workflows/_playwright_axe.yaml
+    uses: $/.github/workflows/_playwright_axe.yaml
     with:
       image_address: ${{ needs.containerise.outputs.image_address }}

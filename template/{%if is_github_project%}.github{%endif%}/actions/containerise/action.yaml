@@ -13,7 +13,7 @@
 #           echo "REPO_NAME=${GITHUB_REPOSITORY@L}" >> $GITHUB_ENV
 #           echo "SHA_SHORT=$(git rev-parse --short HEAD)" >> $GITHUB_ENV
 #       - id: containerise
-#         uses: ./.github/actions/containerise
+#         uses: $/.github/actions/containerise
 #         with:
 #           dockerfile: _deploy/deploy.Dockerfile
 #           username: ${{ github.actor }}
