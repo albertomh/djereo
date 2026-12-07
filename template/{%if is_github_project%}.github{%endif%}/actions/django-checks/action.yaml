@@ -5,7 +5,7 @@
 # Usage:
 #   ```
 #   steps:
-#     - uses: ./.github/actions/django-checks
+#     - uses: $/.github/actions/django-checks
 #       with:
 #         deploy: true|false
 #   ```
@@ -22,7 +22,7 @@ inputs:
 runs:
   using: 'composite'
   steps:
-    - uses: astral-sh/setup-uv@v10.4.0 # zizmor: ignore[unpinned-uses]
+    - uses: astral-sh/setup-uv@v10.4.2 # zizmor: ignore[unpinned-uses]
       with:
         version: "0.12.9"
         enable-cache: true

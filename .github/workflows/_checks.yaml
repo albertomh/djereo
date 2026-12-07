@@ -9,19 +9,21 @@
 name: Checks
 
 on:
+  push:
+    branches: [main]
   workflow_call:
+
+permissions:
+  contents: read
 
 jobs:
   gha_lockfile:
     runs-on: ubuntu-slim
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - run: gh extension install github/gh-actions-lock --pin v0.4.1
-      - run: gh actions-lock --verify
+      - uses: github/gh-actions-lock@verify/v0.5.1
 
   pre_commit:
     runs-on: ubuntu-26.04
@@ -79,7 +81,7 @@ jobs:
     runs-on: ubuntu-26.04
     services:
       postgres:
-        image: postgres:18
+        image: postgres:18@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
         env:
           POSTGRES_DB: postgres
           POSTGRES_USER: postgres
@@ -95,7 +97,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.12.9"
           enable-cache: true

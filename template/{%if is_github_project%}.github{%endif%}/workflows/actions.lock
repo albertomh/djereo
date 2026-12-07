@@ -6,22 +6,31 @@ workflows:
     '.github/workflows/_checks.yaml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
-        - 'astral-sh/setup-uv@v10.0.1'
-        - 'wntrblm/nox@2026.08.10'
+        - 'astral-sh/setup-uv@v10.4.2'
+        - 'extractions/setup-just@v4.0.0'
+        - 'github/gh-actions-lock@verify/v0.5.1'
+        - 'j178/prek-action@v3.1.2'
+        - 'wntrblm/nox@2026.10.20'
     '.github/workflows/_playwright_axe.yaml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
-        - 'astral-sh/setup-uv@v10.0.1'
-        - 'docker/login-action@v4.0.0'
+        - 'astral-sh/setup-uv@v10.4.2'
+        - 'docker/login-action@v4.8.0'
     '.github/workflows/_playwright_e2e.yaml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
-        - 'astral-sh/setup-uv@v10.0.1'
-        - 'docker/login-action@v4.0.0'
+        - 'astral-sh/setup-uv@v10.4.2'
+        - 'docker/login-action@v4.8.0'
     '.github/workflows/ci.yaml':
         - 'actions/checkout@v7.0.1'
+        - 'docker/build-push-action@v7.4.0'
+        - 'docker/login-action@v4.8.0'
+        - 'docker/setup-buildx-action@v4.4.1'
     '.github/workflows/on-tag.yaml':
         - 'actions/checkout@v7.0.1'
+        - 'docker/build-push-action@v7.4.0'
+        - 'docker/login-action@v4.8.0'
+        - 'docker/setup-buildx-action@v4.4.1'
     '.github/workflows/pr.yaml': []
     '.github/workflows/release-please.yaml':
         - 'googleapis/release-please-action@v5.0.0'
@@ -36,23 +45,62 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'astral-sh/setup-uv@v10.0.1':
-        ref: 'v10.0.1'
-        commit: 'sha1-20cfd1bf945f4377ade1205e4dbc17946fc9a30d'
+    'actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97':
+        ref: 'v7.0.0'
+        commit: 'sha1-5fda3b95a4ea91299a34e894583c3862153e4b97'
+        owner_id: 44036562
+        repo_id: 192625525
+    'astral-sh/setup-uv@v10.4.2':
+        ref: 'v10.4.2'
+        commit: 'sha1-36300bab3f61b84e19f32b6bd26b7897f3c7e951'
         owner_id: 115962839
         repo_id: 846733598
-    'docker/login-action@v4.0.0':
+    'docker/build-push-action@v7.4.0':
+        ref: 'v7.4.0'
+        commit: 'sha1-c3c9e263c25d99ce0380d002d59b67737d91b0dc'
+        owner_id: 5429470
+        repo_id: 241092383
+    'docker/login-action@v4.8.0':
+        ref: 'v4.8.0'
+        commit: 'sha1-8aa5831fb8d48d8f76594c7ddde61ae58019f550'
+        owner_id: 5429470
+        repo_id: 287743349
+    'docker/setup-buildx-action@v4.4.1':
+        ref: 'v4.4.1'
+        commit: 'sha1-f87e5991a6d7451dcb8d9637bfbc97413f497069'
+        owner_id: 5429470
+        repo_id: 288485773
+    'extractions/setup-crate@0551596312d4008a6dfbc4d3c38fa20eaef46d2d':
+        ref: 'v2.0.0'
+        commit: 'sha1-0551596312d4008a6dfbc4d3c38fa20eaef46d2d'
+        owner_id: 64203070
+        repo_id: 341105718
+    'extractions/setup-just@v4.0.0':
         ref: 'v4.0.0'
-        commit: 'sha1-dbcb813823bdd20940b903addbd779551569679f'
-        owner_id: 1
-        repo_id: 1
+        commit: 'sha1-53165ef7e734c5c07cb06b3c8e7b647c5aa16db3'
+        owner_id: 64203070
+        repo_id: 258510356
+        uses:
+            - 'extractions/setup-crate@0551596312d4008a6dfbc4d3c38fa20eaef46d2d'
+    'github/gh-actions-lock@verify/v0.5.1':
+        ref: 'verify/v0.5.1'
+        commit: 'sha1-5fa07d19c267d19e29f4341f10fdf7f516375038'
+        owner_id: 9919
+        repo_id: 1217640442
     'googleapis/release-please-action@v5.0.0':
         ref: 'v5.0.0'
         commit: 'sha1-45996ed1f6d02564a971a2fa1b5860e934307cf7'
         owner_id: 16785467
         repo_id: 262236530
-    'wntrblm/nox@2026.08.10':
-        ref: '2026.08.10'
-        commit: 'sha1-57f9e10c4eef84277dcd692d0056420c947674f9'
+    'j178/prek-action@v3.1.2':
+        ref: 'v3.1.2'
+        commit: 'sha1-ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2'
+        owner_id: 10510431
+        repo_id: 1052387486
+    'wntrblm/nox@2026.10.20':
+        ref: '2026.10.20'
+        commit: 'sha1-afa3983bbac3143bab5c8406244327581f76a3d7'
         owner_id: 80853958
         repo_id: 52413187
+        uses:
+            - 'actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97'

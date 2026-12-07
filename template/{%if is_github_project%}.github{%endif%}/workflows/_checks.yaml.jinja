@@ -4,13 +4,15 @@
 # ```
 # jobs:
 #   checks:
-#     uses: ./.github/workflows/_checks.yaml
+#     uses: $/.github/workflows/_checks.yaml
 #     with:
 #       django_checks_deploy: false | true
 # ```
 name: Pre-build checks
 
 on:
+  push:
+    branches: [main]
   workflow_call:
     inputs:
       django_checks_deploy:
@@ -19,12 +21,23 @@ on:
           default: false
           required: false
 
+permissions:
+  contents: read
+
 jobs:
+  gha_lockfile:
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/gh-actions-lock@verify/v0.5.1
+
   pre_commit:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: ./.github/actions/prek
+      - uses: $/.github/actions/prek
 
   translations:
     needs:
@@ -54,7 +67,7 @@ jobs:
         with:
           path: .nox-sessions.json
           key: {% raw %}nox-sessions-${{ runner.os }}-${{ hashFiles('noxfile.py', 'pyproject.toml') }}{% endraw +%}
-      - uses: wntrblm/nox@2026.08.10
+      - uses: wntrblm/nox@2026.10.20
         if: steps.cache-sessions.outputs.cache-hit != 'true'
       - id: set-matrix
         shell: bash
@@ -85,7 +98,7 @@ jobs:
     runs-on: ubuntu-26.04
     services:
       postgres:
-        image: postgres:18
+        image: postgres:18@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
         env:
           POSTGRES_DB: test_{{ project_name }}
           POSTGRES_USER: test_{{ project_name }}
@@ -99,11 +112,11 @@ jobs:
           --health-retries 5
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: astral-sh/setup-uv@v10.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.12.9"
           enable-cache: true
-      - uses: wntrblm/nox@2026.08.10
+      - uses: wntrblm/nox@2026.10.20
       - run: nox --session {% raw %}"${{ matrix.session }}"{% endraw +%}
 
   django:
@@ -111,6 +124,6 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: ./.github/actions/django-checks
+      - uses: $/.github/actions/django-checks
         with:
           deploy: {% raw %}${{ inputs.django_checks_deploy }}{% endraw +%}

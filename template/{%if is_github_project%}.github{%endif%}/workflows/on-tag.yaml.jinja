@@ -17,7 +17,7 @@ on:
 
 jobs:
   checks:
-    uses: ./.github/workflows/_checks.yaml
+    uses: $/.github/workflows/_checks.yaml
     with:
       django_checks_deploy: true
 
@@ -27,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - run: {% raw %}echo "REPO_NAME=${GITHUB_REPOSITORY@L}" >> "$GITHUB_ENV"{% endraw +%}
-      - uses: ./.github/actions/containerise
+      - uses: $/.github/actions/containerise
         with:
           dockerfile: _deploy/deploy.Dockerfile
 {% raw %}          commit_sha: ${{ github.sha }}{% endraw +%}
