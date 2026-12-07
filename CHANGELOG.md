@@ -8,6 +8,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 This file is automatically updated by Release Please.
 
+## [4.6.0](https://github.com/albertomh/djereo/compare/v4.5.0...v4.6.0) (2026-12-07)
+
+
+### Features
+
+* **e2e:** Simpler setup + auth test, add login util, built-in axe report ([#426](https://github.com/albertomh/djereo/issues/426)) ([be37f5a](https://github.com/albertomh/djereo/commit/be37f5aee1da3a5afc0ed411298aa56968773dcf))
+* Enable gen. projects to use Postgres 19 ([#433](https://github.com/albertomh/djereo/issues/433)) ([b209360](https://github.com/albertomh/djereo/commit/b2093602ea3e3a19192ce5b4b34dae51f753a423))
+* Replace mypy with ty ([#430](https://github.com/albertomh/djereo/issues/430)) ([111df15](https://github.com/albertomh/djereo/commit/111df15086fc7c6abca28400477d905b007fe583))
+
+
+### Bug Fixes
+
+* **ci:** Sync release lockfile in release-please commit ([#431](https://github.com/albertomh/djereo/issues/431)) ([76748cd](https://github.com/albertomh/djereo/commit/76748cd83cb80193d57fb2cd9e851db08f76ded9))
+* Harden generated e2e setup ([#423](https://github.com/albertomh/djereo/issues/423)) ([a9d79c1](https://github.com/albertomh/djereo/commit/a9d79c1b1b63f76384ad09d88b4c8cf089313b9b))
+
 ## [4.5.0](https://github.com/albertomh/djereo/compare/v4.4.0...v4.5.0) (2026-11-24)
 
 
