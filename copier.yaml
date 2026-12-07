@@ -35,10 +35,10 @@ postgres_version:
     help: "What version of Postgres do you wish to use?"
     type: str
     choices:
-        - "16"
         - "17"
         - "18"
-    default: "18"
+        - "19"
+    default: "19"
 
 use_htmx:
     help: "Do you wish to use htmx for the frontend?"
