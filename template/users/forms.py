@@ -4,12 +4,12 @@ from users.models import AuthUser
 
 
 class AuthUserCreationForm(UserCreationForm):
-    class Meta:  # ty: ignore[incompatible-attribute-override]
+    class Meta:
         model = AuthUser
         fields = ("email",)
 
 
 class AuthUserChangeForm(UserChangeForm):
-    class Meta:  # ty: ignore[incompatible-attribute-override]
+    class Meta:
         model = AuthUser
         fields = ("email",)
