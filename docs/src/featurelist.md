@@ -573,7 +573,7 @@ applications.
 
 The Dockerfile runs pre-production steps, such as enabling bytecode compilation to trade a longer
 installation time for faster start-up times, or running Django's `collectstatic` command.
-The container's entrypoint runs [gunicorn](https://docs.gunicorn.org/en/latest/index.html){target=\"_blank"}
+The container's entrypoint runs [gunicorn](https://gunicorn.org/run/){target=\"_blank"}
 as the WSGI web server to make the Django application available.
 
 The resulting container has been tested in production behind [nginx](https://nginx.org/en/docs/index.html){target=\"_blank"}
