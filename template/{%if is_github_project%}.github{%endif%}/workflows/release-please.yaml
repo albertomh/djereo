@@ -49,7 +49,7 @@ jobs:
         shell: bash
       # extra-files keeps uv.lock in sync in the release commit, before PR checks run.
       - id: release
-        uses: googleapis/release-please-action@v5.0.0
+        uses: googleapis/release-please-action@v5.0.4
         with:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
           config-file: .release-please-config.json
