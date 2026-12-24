@@ -659,7 +659,7 @@ uses the local development toolchain (the <code>uv</code> project manager) to co
 applications.</p>
 <p>The Dockerfile runs pre-production steps, such as enabling bytecode compilation to trade a longer
 installation time for faster start-up times, or running Django's <code>collectstatic</code> command.
-The container's entrypoint runs <a href="https://docs.gunicorn.org/en/latest/index.html" target="\&quot;_blank&quot;">gunicorn</a>
+The container's entrypoint runs <a href="https://gunicorn.org/run/" target="\&quot;_blank&quot;">gunicorn</a>
 as the WSGI web server to make the Django application available.</p>
 <p>The resulting container has been tested in production behind <a href="https://nginx.org/en/docs/index.html" target="\&quot;_blank&quot;">nginx</a>
 as the reverse proxy, with <code>gunicorn</code> as the WSGI web server. <code>nginx</code> configuration and
