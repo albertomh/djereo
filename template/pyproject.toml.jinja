@@ -18,13 +18,13 @@ dependencies = [
     {% if django_ver_major < 6 %}
     "django-csp>=4.0,<5.0",
     {% endif %}
-    "django-allauth>=65.23.1,<66.0.0",
+    "django-allauth>=65.23.2,<66.0.0",
     {% if use_htmx %}
     "django-htmx>=1.29.0,<2.0.0",
     {% endif %}
     "django-linear-migrations>=2.19.0,<3.0.0",
     "django-permissions-policy>=4.35.0,<5.0.0",
-    "django-structlog>=11.0.0,<12.0.0",
+    "django-structlog>=12.0.0,<13.0.0",
     "django-version-checks>=1.16.0,<2.0.0",
     {% if use_django_waffle %}
     "django-waffle>=6.0.0,<7.0.0",
@@ -37,7 +37,7 @@ dependencies = [
 ]
 
 [build-system]
-requires = ["uv_build>=0.13.15,<0.14.0"]
+requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
@@ -53,7 +53,7 @@ test = [
     "coverage>=7.18.0,<8.0.0",
     "factory-boy>=3.3.3,<4.0.0",
     "parameterized>=0.9.0,<1.0.0",
-    "playwright>=1.66.0,<2.0.0",
+    "playwright>=1.66.1,<2.0.0",
     "pytest-playwright>=0.10.0,<0.11.0",
     "pytest>=9.2.0,<10.0.0",
     "requests>=2.34.2,<3.0.0",
